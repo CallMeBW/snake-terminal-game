@@ -1,0 +1,11 @@
+{
+  "name": "snake_browser",
+  "version": "1.0.0",
+  "description": "",
+  "module": "src/main.js",
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "terminal-kit": "^2.3.0"
+  }
+}
