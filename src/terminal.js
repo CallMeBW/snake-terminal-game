@@ -31,7 +31,7 @@ class Terminal {
     for (let y = 0; y < gameSizeTuple[1]; y++) {
       for (let x = 0; x < gameSizeTuple[0]; x++) {
         const bodyIndex = arrayIndexOf(snakeBodyArray, [x, y]);
-        const symbol = arraysEqual(foodLocation, [x, y]) ? '@' : bodyIndex == snakeBodyArray.length - 1 ? '*' : bodyIndex < 0 ? '_' : '#';
+        const symbol = arraysEqual(foodLocation, [x, y]) ? '@' : bodyIndex == snakeBodyArray.length - 1 ? 'o' : bodyIndex < 0 ? '_' : '+';
         lines += symbol
       }
       lines += '\n'

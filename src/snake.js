@@ -3,7 +3,7 @@ const { arrayIndexOf } = require("./utils");
 module.exports = class Snake {
 
   constructor(){
-    this.timesEaten = 5;
+    this.timesEaten = 1;
     this.body = [[0, 0]];
     this.direction = [1, 0];
   }
