@@ -29,29 +29,22 @@ class Terminal {
   }
 
   draw = (game, snake) => {
-    const {
-      size: gameSizeTuple,
-      foodLocation
-    } = game;
-    const {
-      timesEaten,
-      body: snakeBodyArray
-    } = snake;
     const image = [];
-    for (let i = 0; i < gameSizeTuple[1]; i++){
-      image.push(Array(gameSizeTuple[0]).fill(Terminal.GROUND));
+    for (let i = 0; i < game.size[1]; i++){
+      image.push(Array(game.size[0]).fill(Terminal.GROUND));
     }
-    if(foodLocation !== null){
-      image[foodLocation[1]][foodLocation[0]] = Terminal.FOOD;
+    if(game.foodLocation !== null){
+      image[game.foodLocation[1]][game.foodLocation[0]] = Terminal.FOOD;
     }
-    for (let bodyPart of snakeBodyArray){
+    for (let bodyPart of snake.body){
       image[bodyPart[1]][bodyPart[0]] = Terminal.SNAKE;
     }
-    process.stdout.write(Terminal.CLEAR);
+    let output = Terminal.CLEAR;
     for (let lineArr of image){
-      process.stdout.write(lineArr.join('')+'\n');
+      output += lineArr.join('')+'\n';
     }
-    process.stdout.write(`Score: ${timesEaten-1}`)
+    output += `Score: ${snake.timesEaten-1}`;
+    process.stdout.write(output);
   }
 }
 

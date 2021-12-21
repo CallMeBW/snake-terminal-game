@@ -4,17 +4,19 @@ const { randomInt, arraysEqual, arrayIndexOf } = require('./utils');
 
 
 module.exports = class SnakeGame {
-  static MOVE_INTERVAL_DURATION_MS = 300
-  static FOOD_INTERVAL_DURATION_MS = 10 * 1000
-  static INITIAL_FOOD_DELAY_MS = 3 * 1000
+  static MOVE_INTERVAL_DURATION_MS = 300;
+  static FOOD_INTERVAL_DURATION_MS = 10 * 1000;
+  static INITIAL_FOOD_DELAY_MS = 3 * 1000;
+  static GAME_SIZE = [10, 10];
+  static SPEED_UP_FACTOR = 0.9;
 
   constructor(){
-    this.foodLocation = null
-    this.size = [10, 10]
+    this.foodLocation = null;
+    this.size = SnakeGame.GAME_SIZE;
     this.terminal = new Terminal(this.size);
     this.snake = new Snake();
     this.nextDirection = this.snake.direction;
-    this.moveIntervalFactor = 1.0
+    this.currentMoveIntervalMS = SnakeGame.MOVE_INTERVAL_DURATION_MS;
     this.updateMoveInterval();
     setTimeout(() => {
       this.replaceFood();
@@ -33,12 +35,13 @@ module.exports = class SnakeGame {
   }
 
   updateMoveInterval(){
-    if (this.moveInterval){
-      clearInterval(this.moveInterval);
+    if (this.moveIntervalID){
+      clearInterval(this.moveIntervalID);
     }
-    this.moveInterval = setInterval(
+    this.currentMoveIntervalMS *= SnakeGame.SPEED_UP_FACTOR;
+    this.moveIntervalID = setInterval(
       this.onMoveInterval,
-      SnakeGame.MOVE_INTERVAL_DURATION_MS * this.moveIntervalFactor
+      this.currentMoveIntervalMS
     );
   }
 
@@ -88,7 +91,6 @@ module.exports = class SnakeGame {
     if(arraysEqual(this.foodLocation, this.snake.getHeadPosition())){
       this.snake.eat();
       this.foodLocation = null;
-      this.moveIntervalFactor *= 0.9 // speed up movement
       this.updateMoveInterval();
     }
     this.snake.retract();
