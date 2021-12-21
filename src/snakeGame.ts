@@ -10,6 +10,7 @@ class SnakeGame {
   static INITIAL_FOOD_DELAY_MS = 3 * 1000;
   static GAME_SIZE = [10, 10];
   static SPEED_UP_FACTOR = 0.9;
+  static SPLASH_DURATION = 2000;
 
   foodLocation: Location = null;
   size: number[];
@@ -26,13 +27,18 @@ class SnakeGame {
     this.snake = new Snake();
     this.nextDirection = this.snake.direction;
     this.currentMoveIntervalMS = SnakeGame.MOVE_INTERVAL_DURATION_MS;
+    this.terminal.showSplashScreen();
+    setTimeout(this.start, SnakeGame.SPLASH_DURATION);
+  }
+
+  start = () => {
     this.updateMoveInterval();
     setTimeout(() => {
       this.replaceFood();
     }, SnakeGame.INITIAL_FOOD_DELAY_MS);
   }
 
-  startFoodTimeout() {
+  startFoodTimeout = () => {
     let delay: number;
     if (this.foodLocation === null) {
       delay = randomInt(4, 11)
@@ -42,7 +48,7 @@ class SnakeGame {
     setTimeout(this.replaceFood, delay * 1000);
   }
 
-  updateMoveInterval() {
+  updateMoveInterval = () => {
     if (this.moveIntervalTimer) {
       clearInterval(this.moveIntervalTimer);
     }

@@ -7,6 +7,20 @@ class Terminal {
   static SNAKE = ['🟪','🟫','🟫'];
   static GROUND = '⬛';
   static FOOD = '🟩';
+  static SPLASH = `
+      ________  _____  ___        __       __   ___  _______  
+    /"       )(\"   \|"  \      /""\     |/"| /  ")/"     "| 
+    (:   \___/ |.\\   \    |    /    \    (: |/   /(: ______) 
+    \___  \   |: \.   \\  |   /' /\  \   |    __/  \/    |   
+      __/  \\  |.  \    \. |  //  __'  \  (// _  \  // ___)_  
+    /" \   :) |    \    \ | /   /  \\  \ |: | \  \(:      "| 
+    (_______/   \___|\____\)(___/    \___)(__|  \__)\_______) 
+  `
+
+  showSplashScreen = () => {
+    process.stdout.write(Terminal.CLEAR);
+    process.stdout.write(`${Terminal.SPLASH}`);
+  }
 
   draw = (game: SnakeGame, snake: Snake) => {
     const charRows: string[][] = [];
