@@ -9,8 +9,8 @@ function _arraysEqual<T>(a: Array<T>, b: Array<T>) {
 }
 
 export const arrayIndexOf = <T>(sourceArray: Array<Array<T>>, searchArray: Array<T>) => {
-    const index = sourceArray.findIndex((arrayElement) => _arraysEqual(arrayElement, searchArray));
-    return index;
+  const index = sourceArray.findIndex((arrayElement) => _arraysEqual(arrayElement, searchArray));
+  return index;
 };
 export const randomInt = (min: number, max: number) => {
   min = Math.ceil(min);

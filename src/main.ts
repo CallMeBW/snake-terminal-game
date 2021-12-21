@@ -5,7 +5,7 @@ import readLine from 'readline';
 import SnakeGame from "./snakeGame";
 
 
-const registerKeyEventListener = (nameToCallbackMap: {[key: string]: ()=>void}) => {
+const registerKeyEventListener = (nameToCallbackMap: { [key: string]: () => void }) => {
   readLine.emitKeypressEvents(process.stdin);
   if (process.stdin.isTTY) {
     process.stdin.setRawMode(true);

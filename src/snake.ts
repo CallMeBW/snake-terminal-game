@@ -7,13 +7,13 @@ class Snake {
   body: location[]
   direction: location
 
-  constructor(){
+  constructor() {
     this.timesEaten = 1;
     this.body = [[0, 0]];
     this.direction = [1, 0];
   }
 
-  getHeadPosition(){
+  getHeadPosition() {
     return this.body.at(-1);
   }
 
@@ -30,7 +30,7 @@ class Snake {
   }
 
   retract = () => {
-    if(this.body.length > this.timesEaten + 1){
+    if (this.body.length > this.timesEaten + 1) {
       this.body.shift();
     }
   }
