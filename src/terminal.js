@@ -2,6 +2,11 @@ const { arrayIndexOf, arraysEqual } = require("./utils")
 
 class Terminal {
 
+  static CLEAR = '\x1bc';
+  static GROUND = '⬛';
+  static SNAKE = '🟫';
+  static FOOD = '🟩';
+
   constructor(sizeTuple){
     this.width = sizeTuple[0]
     this.buffer = [];
@@ -10,12 +15,17 @@ class Terminal {
     }
   }
 
-  setBuffer(col, row,val){
-    this.buffer[width * row + col] = val;
+  rowMajor(col, row, width){
+    return width * row + col;
   }
 
-  clear = () => {
-    //process.stdout.write('\x1bc');
+  replaceStr(string, replacement, location, width) {
+    const index = this.rowMajor(...location, width=width);
+    return string.substr(0, index) + replacement + string.substr(index + replacement.length);
+  }
+
+  setBuffer(col, row,val){
+    this.buffer[width * row + col] = val;
   }
 
   draw = (game, snake) => {
@@ -24,20 +34,24 @@ class Terminal {
       foodLocation
     } = game;
     const {
-      timesEaten: score,
+      timesEaten,
       body: snakeBodyArray
     } = snake;
-    let lines = '\x1bc';
-    for (let y = 0; y < gameSizeTuple[1]; y++) {
-      for (let x = 0; x < gameSizeTuple[0]; x++) {
-        const bodyIndex = arrayIndexOf(snakeBodyArray, [x, y]);
-        const symbol = arraysEqual(foodLocation, [x, y]) ? '@' : bodyIndex == snakeBodyArray.length - 1 ? 'o' : bodyIndex < 0 ? '_' : '+';
-        lines += symbol
-      }
-      lines += '\n'
+    const image = [];
+    for (let i = 0; i < gameSizeTuple[1]; i++){
+      image.push(Array(gameSizeTuple[0]).fill(Terminal.GROUND));
     }
-    lines += `\n    Score: ${score}`
-    process.stdout.write(lines);
+    if(foodLocation !== null){
+      image[foodLocation[1]][foodLocation[0]] = Terminal.FOOD;
+    }
+    for (let bodyPart of snakeBodyArray){
+      image[bodyPart[1]][bodyPart[0]] = Terminal.SNAKE;
+    }
+    process.stdout.write(Terminal.CLEAR);
+    for (let lineArr of image){
+      process.stdout.write(lineArr.join('')+'\n');
+    }
+    process.stdout.write(`Score: ${timesEaten-1}`)
   }
 }
 

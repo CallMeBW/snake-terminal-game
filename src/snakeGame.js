@@ -1,6 +1,6 @@
 const Snake = require('./snake');
 const Terminal = require('./terminal');
-const { randomInt, arraysEqual } = require('./utils');
+const { randomInt, arraysEqual, arrayIndexOf } = require('./utils');
 
 
 module.exports = class SnakeGame {
@@ -10,7 +10,7 @@ module.exports = class SnakeGame {
 
   constructor(){
     this.foodLocation = null
-    this.size = [20, 15]
+    this.size = [10, 10]
     this.terminal = new Terminal(this.size);
     this.snake = new Snake();
     this.nextDirection = this.snake.direction;
@@ -18,8 +18,18 @@ module.exports = class SnakeGame {
     this.updateMoveInterval();
     setTimeout(() => {
       this.replaceFood();
-      this.foodInterval = setInterval(this.replaceFood, SnakeGame.FOOD_INTERVAL_DURATION_MS);
+      //this.startFoodTimeout();
     }, SnakeGame.INITIAL_FOOD_DELAY_MS);
+  }
+
+  startFoodTimeout() {
+    let delay;
+    if(this.foodLocation === null){
+      delay = randomInt(4,11)
+    } else {
+      delay = randomInt(8,15);
+    }
+    setTimeout(this.replaceFood, delay * 1000);
   }
 
   updateMoveInterval(){
@@ -35,7 +45,7 @@ module.exports = class SnakeGame {
   isNewDirectionAllowed = (newDir) => {
     const currentDir = this.snake.direction;
     const delta = [currentDir[0] - newDir[0], currentDir[1] - newDir[1]].map(Math.abs);
-    return delta[0] < 2 && delta[1] < 2;
+    return delta[0] < 2 && delta[1] < 2 && !arraysEqual(newDir, currentDir);
   }
 
   onSetDirectionDelta = (newDirection) => {
@@ -55,13 +65,20 @@ module.exports = class SnakeGame {
 
   replaceFood = () => {
     if (this.foodLocation === null){
-      this.foodLocation = [
+      let foodLocation = [
         randomInt(0, this.size[0]-1),
         randomInt(1, this.size[1]-1)
       ];
+      if (arrayIndexOf(this.snake.body, foodLocation) >= 0){
+        this.replaceFood();
+        return;
+      } else {
+        this.foodLocation = foodLocation;
+      }
     } else {
       this.foodLocation = null;
     }
+    this.startFoodTimeout();
   }
 
   onMoveInterval = () => {
@@ -76,10 +93,9 @@ module.exports = class SnakeGame {
     }
     this.snake.retract();
     if(this.snake.didCollide()){
-      console.log("\n\n   Game Over!");
+      console.log("\n\nGame Over!");
       process.exit(0);
     }
-    this.terminal.clear();
     this.terminal.draw(this, this.snake);
   }
 }

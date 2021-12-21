@@ -1,11 +1,9 @@
 {
-  "name": "snake_browser",
+  "name": "snake_terminal_game",
   "version": "1.0.0",
-  "description": "",
+  "description": "Snake Game in your terminal",
   "module": "src/main.js",
-  "author": "",
-  "license": "ISC",
-  "dependencies": {
-    "terminal-kit": "^2.3.0"
+  "scripts": {
+    "start": "node src/main.js"
   }
 }
