@@ -4,26 +4,28 @@ import Snake from "./snake";
 class Terminal {
 
   static CLEAR = '\x1bc';
+  static SNAKE = ['🟪','🟫','🟫'];
   static GROUND = '⬛';
-  static SNAKE = '🟫';
   static FOOD = '🟩';
 
   draw = (game: SnakeGame, snake: Snake) => {
-    const image = [];
+    const charRows: string[][] = [];
     for (let i = 0; i < game.size[1]; i++) {
-      image.push(Array(game.size[0]).fill(Terminal.GROUND));
+      charRows.push(Array(game.size[0]).fill(Terminal.GROUND));
     }
     if (game.foodLocation !== null) {
-      image[game.foodLocation[1]][game.foodLocation[0]] = Terminal.FOOD;
+      charRows[game.foodLocation[1]][game.foodLocation[0]] = Terminal.FOOD;
     }
-    for (let bodyPart of snake.body) {
-      image[bodyPart[1]][bodyPart[0]] = Terminal.SNAKE;
+    for (let i = snake.body.length-1, color = 0; i >= 0; i--, color++) {
+      const bodyPart = snake.body[i]
+      charRows[bodyPart[1]][bodyPart[0]] = Terminal.SNAKE[color%Terminal.SNAKE.length];
     }
-    let output = Terminal.CLEAR;
-    for (let lineArr of image) {
-      output += lineArr.join('') + '\n';
-    }
-    output += `Score: ${snake.timesEaten - 1}`;
+    let output = 
+      Terminal.CLEAR
+      + charRows
+          .map(charRow => charRow.join('') + '\n')
+          .join('')
+      + `Score: ${snake.timesEaten - 1}`;
     process.stdout.write(output);
   }
 }

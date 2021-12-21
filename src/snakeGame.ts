@@ -97,7 +97,7 @@ class SnakeGame {
     this.snake.move();
     this.warp();
     if (arraysEqual(this.foodLocation, this.snake.getHeadPosition())) {
-      this.snake.eat();
+      this.snake.timesEaten++;
       this.foodLocation = null;
       this.updateMoveInterval();
     }

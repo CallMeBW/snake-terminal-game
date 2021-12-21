@@ -1,17 +1,12 @@
 const { arrayIndexOf } = require("./utils");
 
-type location = number[]
+type Direction = number[]
+type Location = number[];
 
 class Snake {
-  timesEaten: number
-  body: location[]
-  direction: location
-
-  constructor() {
-    this.timesEaten = 1;
-    this.body = [[0, 0]];
-    this.direction = [1, 0];
-  }
+  timesEaten = 1;
+  body: Location[] = [[0, 0]];
+  direction: Direction = [1, 0];
 
   getHeadPosition() {
     return this.body.at(-1);
@@ -33,10 +28,6 @@ class Snake {
     if (this.body.length > this.timesEaten + 1) {
       this.body.shift();
     }
-  }
-
-  eat = () => {
-    this.timesEaten++;
   }
 }
 
