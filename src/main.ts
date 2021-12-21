@@ -1,8 +1,12 @@
-const readline = require('readline');
-const SnakeGame = require("./snakeGame");
+declare module 'readline' {
+  export function emitKeypressEvents(stream: NodeJS.ReadableStream, interface?: ReadLine): void;
+}
+import readLine from 'readline';
+import SnakeGame from "./snakeGame";
 
-const registerKeyEventListener = (nameToCallbackMap) => {
-  readline.emitKeypressEvents(process.stdin);
+
+const registerKeyEventListener = (nameToCallbackMap: {[key: string]: ()=>void}) => {
+  readLine.emitKeypressEvents(process.stdin);
   if (process.stdin.isTTY) {
     process.stdin.setRawMode(true);
   }

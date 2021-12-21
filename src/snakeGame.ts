@@ -1,31 +1,39 @@
-const Snake = require('./snake');
-const Terminal = require('./terminal');
-const { randomInt, arraysEqual, arrayIndexOf } = require('./utils');
+import Snake from './snake';
+import Terminal from './terminal';
+import { randomInt, arraysEqual, arrayIndexOf } from './utils';
 
+type Location = number[];
 
-module.exports = class SnakeGame {
+class SnakeGame {
   static MOVE_INTERVAL_DURATION_MS = 300;
   static FOOD_INTERVAL_DURATION_MS = 10 * 1000;
   static INITIAL_FOOD_DELAY_MS = 3 * 1000;
   static GAME_SIZE = [10, 10];
   static SPEED_UP_FACTOR = 0.9;
 
+  foodLocation: Location = null;
+  size: number[];
+  terminal: any;
+  snake: any;
+  nextDirection: Location;
+  currentMoveIntervalMS: number;
+  moveIntervalTimer: NodeJS.Timer | undefined;
+
+
   constructor(){
-    this.foodLocation = null;
     this.size = SnakeGame.GAME_SIZE;
-    this.terminal = new Terminal(this.size);
+    this.terminal = new Terminal();
     this.snake = new Snake();
     this.nextDirection = this.snake.direction;
     this.currentMoveIntervalMS = SnakeGame.MOVE_INTERVAL_DURATION_MS;
     this.updateMoveInterval();
     setTimeout(() => {
       this.replaceFood();
-      //this.startFoodTimeout();
     }, SnakeGame.INITIAL_FOOD_DELAY_MS);
   }
 
   startFoodTimeout() {
-    let delay;
+    let delay: number;
     if(this.foodLocation === null){
       delay = randomInt(4,11)
     } else {
@@ -35,11 +43,11 @@ module.exports = class SnakeGame {
   }
 
   updateMoveInterval(){
-    if (this.moveIntervalID){
-      clearInterval(this.moveIntervalID);
+    if (this.moveIntervalTimer){
+      clearInterval(this.moveIntervalTimer);
     }
     this.currentMoveIntervalMS *= SnakeGame.SPEED_UP_FACTOR;
-    this.moveIntervalID = setInterval(
+    this.moveIntervalTimer = setInterval(
       this.onMoveInterval,
       this.currentMoveIntervalMS
     );
@@ -101,3 +109,4 @@ module.exports = class SnakeGame {
     this.terminal.draw(this, this.snake);
   }
 }
+export default SnakeGame;

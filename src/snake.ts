@@ -1,6 +1,11 @@
 const { arrayIndexOf } = require("./utils");
 
-module.exports = class Snake {
+type location = number[]
+
+class Snake {
+  timesEaten: number
+  body: location[]
+  direction: location
 
   constructor(){
     this.timesEaten = 1;
@@ -34,3 +39,5 @@ module.exports = class Snake {
     this.timesEaten++;
   }
 }
+
+export default Snake;

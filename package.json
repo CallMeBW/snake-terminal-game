@@ -4,6 +4,12 @@
   "description": "Snake Game in your terminal",
   "module": "src/main.js",
   "scripts": {
-    "start": "node src/main.js"
+    "build": "npx tsc",
+    "start": "node build/main.js",
+    "dev": "npx tsc && node build/main.js"
+  },
+  "devDependencies": {
+    "@types/node": "^17.0.2",
+    "typescript": "^4.5.4"
   }
 }
