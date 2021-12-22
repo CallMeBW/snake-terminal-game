@@ -1,6 +1,6 @@
 import readLine from 'readline';
 import SnakeGame from "./snakeGame";
-import { SizeTuple } from './types';
+import { Tuple } from './types';
 
 
 const registerKeyEventListener = (nameToCallbackMap: { [key: string]: () => void }) => {
@@ -19,7 +19,7 @@ const registerKeyEventListener = (nameToCallbackMap: { [key: string]: () => void
 }
 
 const main = () => {
-  let size: SizeTuple = undefined;
+  let size: Tuple<number> = undefined;
   if (process.argv.length > 2){
     size = [parseInt(process.argv[2]), parseInt(process.argv[3])];
   }

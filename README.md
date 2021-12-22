@@ -1,12 +1,25 @@
 # Snake in your terminal!
-
-## How to play (Docker)
-
 ```
+oooooooo8 oooo   oooo     o      oooo   oooo ooooooooooo 
+888         8888o  88     888      888  o88    888    88  
+888oooooo  88 888o88    8  88     888888      888ooo8    
+        888 88   8888   8oooo88    888  88o    888    oo  
+o88oooo888 o88o    88 o88o  o888o o888o o888o o888ooo8888 
+```
+![](images/screen.png)
+
+## How to play
+
+`
 ./start_in_docker.sh
-```
+`
 
-You can manually select the size of the game by providing with and height in cells as arguments: `./start_in_docker.sh <width> <height>`
+`
+./start_in_docker.sh <width> <height>
+`
 
-## How to play (Node.js v.16)
-Use `npm start` or `npm start -- <width> <height>` to play.
+Alternatively, using Node.js v.16:
+
+`npm start`
+
+`npm start -- <width> <height>`

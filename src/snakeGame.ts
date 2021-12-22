@@ -1,6 +1,6 @@
 import Snake from './snake';
 import Terminal from './terminal';
-import { Location, SizeTuple, Direction } from './types';
+import { Location, Tuple, Direction } from './types';
 import { randomInt, arraysEqual, arrayIndexOf } from './utils';
 import assert from 'assert';
 
@@ -8,12 +8,12 @@ class SnakeGame {
   static SPEED_UP_INTERVAL_MS = 8 * 1000;
   static MOVE_INTERVAL_DURATION_MS = 700;
   static INITIAL_FOOD_DELAY_MS = 3 * 1000;
-  static GAME_SIZE: SizeTuple = [20, 10];
+  static GAME_SIZE: Tuple<number> = [20, 10];
   static SPEED_UP_FACTOR = 0.9;
   static SPLASH_DURATION = 500;
 
   foodLocation: Location;
-  size: SizeTuple;
+  size: Tuple<number>;
   terminal: Terminal;
   snake: Snake;
   nextDirection: Direction;
@@ -22,7 +22,7 @@ class SnakeGame {
   emptyFields: Location[] = [];
 
 
-  constructor(size?: SizeTuple) {
+  constructor(size?: Tuple<number>) {
     if(size !== undefined && size[0] > 0 && size[1] > 0){
       this.size = size;
     } else {
