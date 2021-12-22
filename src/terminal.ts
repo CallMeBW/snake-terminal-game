@@ -4,17 +4,16 @@ import Snake from "./snake";
 class Terminal {
 
   static CLEAR = '\x1bc';
-  static SNAKE = ['🟪','🟫','🟫'];
+  static HEAD = '🟪';
+  static BODY = '🟫';
   static GROUND = '⬛';
   static FOOD = '🟩';
   static SPLASH = `
-      ________  _____  ___        __       __   ___  _______  
-    /"       )(\"   \|"  \      /""\     |/"| /  ")/"     "| 
-    (:   \___/ |.\\   \    |    /    \    (: |/   /(: ______) 
-    \___  \   |: \.   \\  |   /' /\  \   |    __/  \/    |   
-      __/  \\  |.  \    \. |  //  __'  \  (// _  \  // ___)_  
-    /" \   :) |    \    \ | /   /  \\  \ |: | \  \(:      "| 
-    (_______/   \___|\____\)(___/    \___)(__|  \__)\_______) 
+    oooooooo8 oooo   oooo     o      oooo   oooo ooooooooooo 
+    888         8888o  88     888      888  o88    888    88  
+    888oooooo  88 888o88    8  88     888888      888ooo8    
+            888 88   8888   8oooo88    888  88o    888    oo  
+    o88oooo888 o88o    88 o88o  o888o o888o o888o o888ooo8888 
   `
 
   showSplashScreen = () => {
@@ -27,19 +26,19 @@ class Terminal {
     for (let i = 0; i < game.size[1]; i++) {
       charRows.push(Array(game.size[0]).fill(Terminal.GROUND));
     }
-    if (game.foodLocation !== null) {
+    if (game.foodLocation !== undefined) {
       charRows[game.foodLocation[1]][game.foodLocation[0]] = Terminal.FOOD;
     }
-    for (let i = snake.body.length-1, color = 0; i >= 0; i--, color++) {
-      const bodyPart = snake.body[i]
-      charRows[bodyPart[1]][bodyPart[0]] = Terminal.SNAKE[color%Terminal.SNAKE.length];
+    for (let i = 0; i < snake.body.length; i++) {
+      const bodyPart = snake.body[snake.body.length-1-i]
+      charRows[bodyPart[1]][bodyPart[0]] = i == 0 ? Terminal.HEAD : Terminal.BODY;
     }
     let output = 
       Terminal.CLEAR
       + charRows
           .map(charRow => charRow.join('') + '\n')
           .join('')
-      + `Score: ${snake.timesEaten - 1}`;
+      + `Score: ${snake.length - Snake.INITIAL_LENGTH}`;
     process.stdout.write(output);
   }
 }
