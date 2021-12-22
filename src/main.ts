@@ -1,8 +1,6 @@
-declare module 'readline' {
-  export function emitKeypressEvents(stream: NodeJS.ReadableStream, interface?: ReadLine): void;
-}
 import readLine from 'readline';
 import SnakeGame from "./snakeGame";
+import { SizeTuple } from './types';
 
 
 const registerKeyEventListener = (nameToCallbackMap: { [key: string]: () => void }) => {
@@ -21,7 +19,11 @@ const registerKeyEventListener = (nameToCallbackMap: { [key: string]: () => void
 }
 
 const main = () => {
-  const snakeGame = new SnakeGame()
+  let size: SizeTuple = undefined;
+  if (process.argv.length > 2){
+    size = [parseInt(process.argv[2]), parseInt(process.argv[3])];
+  }
+  const snakeGame = new SnakeGame(size);
   registerKeyEventListener({
     up: () => snakeGame.onSetDirectionDelta([0, -1]),
     down: () => snakeGame.onSetDirectionDelta([0, 1]),

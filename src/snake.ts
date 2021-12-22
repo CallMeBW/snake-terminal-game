@@ -28,9 +28,9 @@ class Snake {
     return headInBodyIndex >= 0 && headInBodyIndex <= this.body.length - 2 // last element is head
   }
 
-  retract = () => {
+  retract = (): Location | undefined => {
     if (this.body.length > this.length + 1) {
-      this.body.shift();
+      return this.body.shift();
     }
   }
 }

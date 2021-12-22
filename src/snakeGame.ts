@@ -1,29 +1,43 @@
 import Snake from './snake';
 import Terminal from './terminal';
-import { Location } from './types';
+import { Location, SizeTuple, Direction } from './types';
 import { randomInt, arraysEqual, arrayIndexOf } from './utils';
+import assert from 'assert';
 
 class SnakeGame {
-  static SPEED_UP_INTERVAL_MS = 8* 1000;
+  static SPEED_UP_INTERVAL_MS = 8 * 1000;
   static MOVE_INTERVAL_DURATION_MS = 700;
   static INITIAL_FOOD_DELAY_MS = 3 * 1000;
-  static GAME_SIZE: [number, number] = [20, 10];
+  static GAME_SIZE: SizeTuple = [20, 10];
   static SPEED_UP_FACTOR = 0.9;
-  static SPLASH_DURATION = 2000;
+  static SPLASH_DURATION = 500;
 
   foodLocation: Location;
-  size: [number, number];
-  terminal: any;
-  snake: any;
-  nextDirection: Location;
+  size: SizeTuple;
+  terminal: Terminal;
+  snake: Snake;
+  nextDirection: Direction;
   currentMoveIntervalMS: number;
   moveIntervalTimer: NodeJS.Timer;
+  emptyFields: Location[] = [];
 
 
-  constructor() {
-    this.size = SnakeGame.GAME_SIZE;
-    this.terminal = new Terminal();
+  constructor(size?: SizeTuple) {
+    if(size !== undefined && size[0] > 0 && size[1] > 0){
+      this.size = size;
+    } else {
+      this.size = SnakeGame.GAME_SIZE;
+    }
     this.snake = new Snake();
+    for (let i = 0;i < this.size[0]; i++){
+      for (let j = 0;j < this.size[1]; j++){
+        const loc: Location = [i, j]
+        if(!arraysEqual(loc, this.snake.body[0])){
+          this.emptyFields.push(loc);
+        }
+      } 
+    }
+    this.terminal = new Terminal();
     this.nextDirection = this.snake.direction;
     this.currentMoveIntervalMS = SnakeGame.MOVE_INTERVAL_DURATION_MS;
     this.terminal.showSplashScreen();
@@ -53,7 +67,7 @@ class SnakeGame {
     return delta[0] < 2 && delta[1] < 2 && !arraysEqual(newDir, currentDir);
   }
 
-  onSetDirectionDelta = (newDirection: Location) => {
+  onSetDirectionDelta = (newDirection: Direction) => {
     if (this.isNewDirectionAllowed(newDirection)) {
       this.nextDirection = newDirection;
     }
@@ -61,7 +75,7 @@ class SnakeGame {
 
   warp = () => {
     const pos = this.snake.getHeadPosition();
-    const newPos = [
+    const newPos: Location = [
       pos[0] == this.size[0] ? 0 : pos[0] == -1 ? this.size[0] - 1 : pos[0],
       pos[1] == this.size[1] ? 0 : pos[1] == -1 ? this.size[1] - 1 : pos[1]
     ];
@@ -69,15 +83,10 @@ class SnakeGame {
   }
 
   replaceFood = () => {
-    let foodLocation: Location = [
-      randomInt(0, this.size[0] - 1),
-      randomInt(1, this.size[1] - 1)
-    ];
-    if (arrayIndexOf(this.snake.body, foodLocation) >= 0) {
-      this.replaceFood();
-      return;
+    if(this.emptyFields.length === 0){
+      this.foodLocation = undefined;
     } else {
-      this.foodLocation = foodLocation;
+      this.foodLocation = this.emptyFields[randomInt(0, this.emptyFields.length - 1)]
     }
   }
 
@@ -85,11 +94,16 @@ class SnakeGame {
     this.snake.direction = this.nextDirection;
     this.snake.move();
     this.warp();
-    if (arraysEqual(this.foodLocation, this.snake.getHeadPosition())) {
+    const emptyField = this.snake.retract();
+    if(emptyField){
+      this.emptyFields.push(emptyField)
+    }
+    const head = this.snake.getHeadPosition();
+    this.emptyFields = this.emptyFields.filter(field => !arraysEqual(field, head))
+    if (arraysEqual(this.foodLocation, head)) {
       this.snake.length++;
       this.replaceFood();
     }
-    this.snake.retract();
     if (this.snake.didCollide()) {
       console.log("\n\nGame Over!");
       process.exit(0);

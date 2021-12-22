@@ -17,8 +17,8 @@ class Terminal {
   `
 
   showSplashScreen = () => {
-    process.stdout.write(Terminal.CLEAR);
-    process.stdout.write(`${Terminal.SPLASH}`);
+    console.log(Terminal.CLEAR);
+    console.log(`${Terminal.SPLASH}`);
   }
 
   draw = (game: SnakeGame, snake: Snake) => {
@@ -39,7 +39,7 @@ class Terminal {
           .map(charRow => charRow.join('') + '\n')
           .join('')
       + `Score: ${snake.length - Snake.INITIAL_LENGTH}`;
-    process.stdout.write(output);
+    console.log(output);
   }
 }
 
