@@ -1,8 +1,7 @@
 import Snake from './snake';
 import Terminal from './terminal';
 import { Location, Tuple, Direction } from './types';
-import { randomInt, arraysEqual, arrayIndexOf } from './utils';
-import assert from 'assert';
+import { randomInt, arraysEqual } from './utils';
 
 class SnakeGame {
   static SPEED_UP_INTERVAL_MS = 8 * 1000;
@@ -10,13 +9,13 @@ class SnakeGame {
   static INITIAL_FOOD_DELAY_MS = 3 * 1000;
   static GAME_SIZE: Tuple<number> = [20, 10];
   static SPEED_UP_FACTOR = 0.9;
-  static SPLASH_DURATION = 500;
+  static SPLASH_DURATION = 1000;
 
   foodLocation: Location;
   size: Tuple<number>;
   terminal: Terminal;
   snake: Snake;
-  nextDirection: Direction;
+  nextDirections: Direction[] = [];
   currentMoveIntervalMS: number;
   moveIntervalTimer: NodeJS.Timer;
   emptyFields: Location[] = [];
@@ -38,13 +37,13 @@ class SnakeGame {
       } 
     }
     this.terminal = new Terminal();
-    this.nextDirection = this.snake.direction;
     this.currentMoveIntervalMS = SnakeGame.MOVE_INTERVAL_DURATION_MS;
     this.terminal.showSplashScreen();
     setTimeout(this.start, SnakeGame.SPLASH_DURATION);
   }
 
   start = () => {
+    this.terminal.draw(this, this.snake);
     this.updateMoveInterval();
     setTimeout(this.replaceFood, SnakeGame.INITIAL_FOOD_DELAY_MS)
     setInterval(this.updateMoveInterval, SnakeGame.SPEED_UP_INTERVAL_MS); 
@@ -69,7 +68,9 @@ class SnakeGame {
 
   onSetDirectionDelta = (newDirection: Direction) => {
     if (this.isNewDirectionAllowed(newDirection)) {
-      this.nextDirection = newDirection;
+      this.nextDirections = [newDirection];
+    } else if (this.nextDirections.length == 1){
+      this.nextDirections.push(newDirection);
     }
   }
 
@@ -91,7 +92,13 @@ class SnakeGame {
   }
 
   onMoveInterval = () => {
-    this.snake.direction = this.nextDirection;
+    const [dir1, dir2] = this.nextDirections;
+    if (dir1 !== undefined){
+      this.snake.direction = dir1;
+    }
+    if (dir2 !== undefined && this.isNewDirectionAllowed(dir2)){
+      this.nextDirections = [dir2]
+    }
     this.snake.move();
     this.warp();
     const emptyField = this.snake.retract();
