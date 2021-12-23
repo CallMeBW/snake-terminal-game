@@ -5,7 +5,7 @@ import { randomInt, arraysEqual } from './utils';
 
 class SnakeGame {
   static SPEED_UP_INTERVAL_MS = 8 * 1000;
-  static MOVE_INTERVAL_DURATION_MS = 700;
+  static INITIAL_MOVE_INTERVAL_MS = 700;
   static INITIAL_FOOD_DELAY_MS = 3 * 1000;
   static GAME_SIZE: Tuple<number> = [20, 10];
   static SPEED_UP_FACTOR = 0.9;
@@ -16,9 +16,11 @@ class SnakeGame {
   terminal: Terminal;
   snake: Snake;
   nextDirections: Direction[] = [];
+  stepsUntilSpeedUp: number;
+  emptyFields: Location[] = [];
   currentMoveIntervalMS: number;
   moveIntervalTimer: NodeJS.Timer;
-  emptyFields: Location[] = [];
+
 
 
   constructor(size?: Tuple<number>) {
@@ -27,6 +29,7 @@ class SnakeGame {
     } else {
       this.size = SnakeGame.GAME_SIZE;
     }
+    this.currentMoveIntervalMS = SnakeGame.INITIAL_MOVE_INTERVAL_MS;
     this.snake = new Snake();
     for (let i = 0;i < this.size[0]; i++){
       for (let j = 0;j < this.size[1]; j++){
@@ -37,7 +40,7 @@ class SnakeGame {
       } 
     }
     this.terminal = new Terminal();
-    this.currentMoveIntervalMS = SnakeGame.MOVE_INTERVAL_DURATION_MS;
+    this.stepsUntilSpeedUp = Math.ceil(SnakeGame.SPEED_UP_INTERVAL_MS / SnakeGame.INITIAL_MOVE_INTERVAL_MS)
     this.terminal.showSplashScreen();
     setTimeout(this.start, SnakeGame.SPLASH_DURATION);
   }
@@ -46,14 +49,13 @@ class SnakeGame {
     this.terminal.draw(this, this.snake);
     this.updateMoveInterval();
     setTimeout(this.replaceFood, SnakeGame.INITIAL_FOOD_DELAY_MS)
-    setInterval(this.updateMoveInterval, SnakeGame.SPEED_UP_INTERVAL_MS); 
+    setInterval(this.updateMoveInterval, SnakeGame.SPEED_UP_INTERVAL_MS);
   }
 
   updateMoveInterval = () => {
     if (this.moveIntervalTimer) {
       clearInterval(this.moveIntervalTimer);
     }
-    this.currentMoveIntervalMS *= SnakeGame.SPEED_UP_FACTOR;
     this.moveIntervalTimer = setInterval(
       this.onMoveInterval,
       this.currentMoveIntervalMS
@@ -116,6 +118,15 @@ class SnakeGame {
       process.exit(0);
     }
     this.terminal.draw(this, this.snake);
+    this.stepsUntilSpeedUp--;
+    if (this.stepsUntilSpeedUp <= 0){
+      // we update the speed interval after n steps, rather than at a fixed interval to prevent
+      // that the current interval is cut off off-rhythm.
+      this.currentMoveIntervalMS *= SnakeGame.SPEED_UP_FACTOR;
+      this.stepsUntilSpeedUp = Math.ceil(SnakeGame.SPEED_UP_INTERVAL_MS / this.currentMoveIntervalMS)
+      this.updateMoveInterval();
+    }
+    this.updateMoveInterval();
   }
 }
 export default SnakeGame;
