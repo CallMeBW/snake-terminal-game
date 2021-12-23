@@ -1,6 +1,5 @@
 import { Direction, Location } from "./types";
-
-const { arrayIndexOf } = require("./utils");
+import { arraysEqual } from "./utils";
 
 class Snake {
   static INITIAL_LENGTH = 5;
@@ -12,7 +11,7 @@ class Snake {
     this.length = Snake.INITIAL_LENGTH;
   }
 
-  getHeadPosition() {
+  getHeadLocation() {
     return this.body.at(-1);
   }
 
@@ -24,8 +23,9 @@ class Snake {
   }
 
   didCollide = () => {
-    const headInBodyIndex = arrayIndexOf(this.body, this.getHeadPosition())
-    return headInBodyIndex >= 0 && headInBodyIndex <= this.body.length - 2 // last element is head
+    const bodyWithoutHead = this.body.slice(0,-1);
+    const headLoc = this.getHeadLocation(); 
+    return bodyWithoutHead.findIndex(loc => arraysEqual(loc, headLoc)) >= 0;
   }
 
   retract = (): Location | undefined => {

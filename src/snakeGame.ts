@@ -39,12 +39,12 @@ class SnakeGame {
     }
     this.terminal = new Terminal();
     this.stepsUntilSpeedUp = Math.ceil(SnakeGame.SPEED_UP_INTERVAL_MS / SnakeGame.INITIAL_MOVE_INTERVAL_MS)
-    this.terminal.showSplashScreen();
+    this.terminal.drawSplashScreen();
     setTimeout(this.start, SnakeGame.SPLASH_DURATION);
   }
 
   start = () => {
-    this.terminal.draw(this, this.snake);
+    this.terminal.drawGame(this);
     this.updateMoveInterval();
     setTimeout(this.replaceFood, SnakeGame.INITIAL_FOOD_DELAY_MS)
     setInterval(this.updateMoveInterval, SnakeGame.SPEED_UP_INTERVAL_MS);
@@ -75,7 +75,7 @@ class SnakeGame {
   }
 
   warp = () => {
-    const pos = this.snake.getHeadPosition();
+    const pos = this.snake.getHeadLocation();
     const newPos: Location = [
       pos[0] == this.size[0] ? 0 : pos[0] == -1 ? this.size[0] - 1 : pos[0],
       pos[1] == this.size[1] ? 0 : pos[1] == -1 ? this.size[1] - 1 : pos[1]
@@ -109,7 +109,7 @@ class SnakeGame {
     if(emptyField){
       this.emptyFields.push(emptyField)
     }
-    const head = this.snake.getHeadPosition();
+    const head = this.snake.getHeadLocation();
     this.emptyFields = this.emptyFields.filter(field => !arraysEqual(field, head))
     if (arraysEqual(this.foodLocation, head)) {
       this.snake.length++;
@@ -119,7 +119,7 @@ class SnakeGame {
       console.log("\n\nGame Over!");
       process.exit(0);
     }
-    this.terminal.draw(this, this.snake);
+    this.terminal.drawGame(this);
     this.stepsUntilSpeedUp--;
     if (this.stepsUntilSpeedUp <= 0){
       // we update the speed interval after n steps, rather than at a fixed interval to prevent

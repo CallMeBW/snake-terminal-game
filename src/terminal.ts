@@ -16,12 +16,11 @@ class Terminal {
     o88oooo888 o88o    88 o88o  o888o o888o o888o o888ooo8888 
   `
 
-  showSplashScreen = () => {
-    console.log(Terminal.CLEAR);
-    console.log(`${Terminal.SPLASH}`);
+  drawSplashScreen = () => {
+    console.log(`${Terminal.CLEAR}${Terminal.SPLASH}`);
   }
 
-  draw = (game: SnakeGame, snake: Snake) => {
+  drawGame = (game: SnakeGame) => {
     const charRows: string[][] = [];
     for (let i = 0; i < game.size[1]; i++) {
       charRows.push(Array(game.size[0]).fill(Terminal.GROUND));
@@ -29,8 +28,8 @@ class Terminal {
     if (game.foodLocation !== undefined) {
       charRows[game.foodLocation[1]][game.foodLocation[0]] = Terminal.FOOD;
     }
-    for (let i = 0; i < snake.body.length; i++) {
-      const bodyPart = snake.body[snake.body.length-1-i]
+    for (let i = 0; i < game.snake.body.length; i++) {
+      const bodyPart = game.snake.body[game.snake.body.length-1-i]
       charRows[bodyPart[1]][bodyPart[0]] = i == 0 ? Terminal.HEAD : Terminal.BODY;
     }
     let output = 
