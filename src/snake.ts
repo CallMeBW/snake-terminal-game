@@ -8,7 +8,7 @@ class Snake {
   body: Location[] = [[0, 0]];
   direction: Direction = [1, 0];
 
-  constructor(){
+  constructor() {
     this.length = Snake.INITIAL_LENGTH;
   }
 

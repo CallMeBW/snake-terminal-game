@@ -38,7 +38,7 @@ class Terminal {
       + charRows
           .map(charRow => charRow.join('') + '\n')
           .join('')
-      + `Score: ${snake.length - Snake.INITIAL_LENGTH}`;
+      + `Score: ${game.score()}`;
     console.log(output);
   }
 }

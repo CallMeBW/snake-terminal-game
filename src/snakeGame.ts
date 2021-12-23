@@ -21,8 +21,6 @@ class SnakeGame {
   currentMoveIntervalMS: number;
   moveIntervalTimer: NodeJS.Timer;
 
-
-
   constructor(size?: Tuple<number>) {
     if(size !== undefined && size[0] > 0 && size[1] > 0){
       this.size = size;
@@ -91,6 +89,10 @@ class SnakeGame {
     } else {
       this.foodLocation = this.emptyFields[randomInt(0, this.emptyFields.length - 1)]
     }
+  }
+
+  score = () => {
+    return this.snake.length - Snake.INITIAL_LENGTH;
   }
 
   onMoveInterval = () => {
