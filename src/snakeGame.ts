@@ -46,8 +46,7 @@ class SnakeGame {
   start = () => {
     this.terminal.drawGame(this);
     this.updateMoveInterval();
-    setTimeout(this.replaceFood, SnakeGame.INITIAL_FOOD_DELAY_MS)
-    setInterval(this.updateMoveInterval, SnakeGame.SPEED_UP_INTERVAL_MS);
+    setTimeout(this.replaceFood, SnakeGame.INITIAL_FOOD_DELAY_MS);
   }
 
   updateMoveInterval = () => {
@@ -128,7 +127,6 @@ class SnakeGame {
       this.stepsUntilSpeedUp = Math.ceil(SnakeGame.SPEED_UP_INTERVAL_MS / this.currentMoveIntervalMS)
       this.updateMoveInterval();
     }
-    this.updateMoveInterval();
   }
 }
 export default SnakeGame;

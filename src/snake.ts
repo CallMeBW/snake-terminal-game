@@ -12,11 +12,11 @@ class Snake {
   }
 
   getHeadLocation() {
-    return this.body.at(-1);
+    return this.body[this.body.length-1];
   }
 
   move = () => {
-    const head: Location = [...this.body.at(-1)];
+    const head: Location = [...this.getHeadLocation()];
     head[0] += this.direction[0];
     head[1] += this.direction[1];
     this.body.push(head);

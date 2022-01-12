@@ -5,6 +5,7 @@ class Terminal {
 
   static CLEAR = '\x1bc';
   static HEAD = '🟪';
+  static HEAD_HIGHLIGHT = '⬜';
   static BODY = '🟫';
   static GROUND = '⬛';
   static FOOD = '🟩';
@@ -28,9 +29,13 @@ class Terminal {
     if (game.foodLocation !== undefined) {
       charRows[game.foodLocation[1]][game.foodLocation[0]] = Terminal.FOOD;
     }
+    let headChar = Terminal.HEAD;
+    if(game.stepsUntilSpeedUp == 1){
+      headChar = Terminal.HEAD_HIGHLIGHT;
+    }
     for (let i = 0; i < game.snake.body.length; i++) {
       const bodyPart = game.snake.body[game.snake.body.length-1-i]
-      charRows[bodyPart[1]][bodyPart[0]] = i == 0 ? Terminal.HEAD : Terminal.BODY;
+      charRows[bodyPart[1]][bodyPart[0]] = i == 0 ? headChar : Terminal.BODY;
     }
     let output = 
       Terminal.CLEAR
